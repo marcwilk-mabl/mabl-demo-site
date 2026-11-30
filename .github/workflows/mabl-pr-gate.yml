@@ -1,0 +1,18 @@
+# Runs plans labeled pr-gate in the mabl cloud on every pull request. Uses credits.
+on: [pull_request]
+name: mabl PR gate
+jobs:
+  pr-gate:
+    name: mabl PR gate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run PR gate plan
+        uses: mablhq/github-run-tests-action@v1
+        env:
+          MABL_API_KEY: ${{ secrets.MABL_API_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          application-id: T4O4nIxujfGOWjpxaQA73A-a
+          environment-id: S1zFp7RFx0F4phrmdapJ3Q-e
+          plan-labels: pr-gate
