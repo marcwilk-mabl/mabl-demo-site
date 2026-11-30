@@ -1,13 +1,14 @@
-# Runs plans labeled pr-gate in the mabl cloud on every pull request. Uses credits.
-on: [pull_request]
+# Runs plans labeled pr-gate against the Vercel preview of each PR, once the preview finishes deploying. Uses credits.
+on: deployment_status
 name: mabl PR gate
 jobs:
   pr-gate:
     name: mabl PR gate
+    if: github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'Preview'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Run PR gate plan
+      - name: Run PR gate plan against the preview
         uses: mablhq/github-run-tests-action@v1
         env:
           MABL_API_KEY: ${{ secrets.MABL_API_KEY }}
@@ -16,3 +17,4 @@ jobs:
           application-id: T4O4nIxujfGOWjpxaQA73A-a
           environment-id: S1zFp7RFx0F4phrmdapJ3Q-e
           plan-labels: pr-gate
+          uri: ${{ github.event.deployment_status.environment_url || github.event.deployment_status.target_url }}
