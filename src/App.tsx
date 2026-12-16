@@ -74,6 +74,7 @@ export default function App() {
     state: '',
     zip: '',
     country: '',
+    receiptEmail: '',
   })
   const [creditCardStatus, setCreditCardStatus] = useState<'idle' | 'ok' | 'bad'>('idle')
 
@@ -134,7 +135,8 @@ export default function App() {
       creditCard.city.trim().length > 0 &&
       creditCard.state.trim().length > 0 &&
       zipRegex.test(creditCard.zip) &&
-      creditCard.country.trim().length > 0
+      creditCard.country.trim().length > 0 &&
+      validateEmail(creditCard.receiptEmail)
 
     setCreditCardStatus(ok ? 'ok' : 'bad')
     showToast(ok ? 'Payment processed (mock).' : 'Payment failed — check inputs.', ok ? 'success' : 'error')
@@ -655,6 +657,23 @@ export default function App() {
                       </div>
                     </div>
 
+                    <div className="field">
+                      <label htmlFor="cc-receipt-email">Email for receipt</label>
+                      <input
+                        id="cc-receipt-email"
+                        data-testid="cc-receipt-email"
+                        type="email"
+                        value={creditCard.receiptEmail}
+                        onChange={(e) => {
+                          setCreditCard(s => ({ ...s, receiptEmail: e.target.value }))
+                          setCreditCardStatus('idle')
+                        }}
+                        placeholder="you@example.com"
+                        autoComplete="email"
+                        aria-required="true"
+                      />
+                    </div>
+
                     <div className="btnRow">
                       <button id="btn-cc-submit" data-testid="btn-cc-submit" className="btn" type="submit">
                         Process payment
@@ -675,6 +694,7 @@ export default function App() {
                             state: '',
                             zip: '',
                             country: '',
+                            receiptEmail: '',
                           })
                           setCreditCardStatus('idle')
                           showToast('Credit card form cleared.', 'info')
