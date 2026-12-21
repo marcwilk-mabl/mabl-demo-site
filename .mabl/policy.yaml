@@ -16,3 +16,4 @@ applications:
       pull_request:
         checks:
           - kind: impacted
+            must_pass: true
