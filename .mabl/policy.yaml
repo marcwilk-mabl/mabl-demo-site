@@ -1,10 +1,14 @@
 version: 1
 
+impacted:
+  trusted:
+    test_labels: [modal]
+
 applications:
   web:
     mabl_application: 'T4O4nIxujfGOWjpxaQA73A-a'
     target:
-      environment: 'yO2qOcdBdoSjIlFceAhKqQ-e'
+      environment: 'S1zFp7RFx0F4phrmdapJ3Q-e'
       url_pattern: 'https://*.vercel.app'
       github_app: vercel
       github_environment: Preview
