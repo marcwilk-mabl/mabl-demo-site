@@ -5,8 +5,10 @@ applications:
     mabl_application: 'T4O4nIxujfGOWjpxaQA73A-a'
     target:
       environment: 'yO2qOcdBdoSjIlFceAhKqQ-e'
+      url_pattern: 'https://*.vercel.app'
+      github_app: vercel
+      github_environment: Preview
     stages:
       pull_request:
         checks:
           - kind: impacted
-            run: false
