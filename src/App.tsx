@@ -896,7 +896,7 @@ export default function App() {
 
       {modalOpen && (
         <Modal
-          title="Demo modal"
+          title="Practice modal"
           onClose={() => {
             setModalOpen(false)
             showToast('Modal closed.', 'info')
