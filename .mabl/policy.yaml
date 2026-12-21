@@ -1,0 +1,12 @@
+version: 1
+
+applications:
+  web:
+    mabl_application: 'T4O4nIxujfGOWjpxaQA73A-a'
+    target:
+      environment: 'yO2qOcdBdoSjIlFceAhKqQ-e'
+    stages:
+      pull_request:
+        checks:
+          - kind: impacted
+            run: false
